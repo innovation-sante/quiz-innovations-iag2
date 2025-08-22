@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz – Innovations managériales et IA – Index</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 2em; line-height: 1.5; }
+    h2 { color: #2c3e50; margin-top: 0; }
+    .question { margin-bottom: 1.25em; }
+    .question p { margin: 0 0 0.5em; }
+    label { display: block; margin-left: 1.25em; }
+    button { padding: 0.6em 1.1em; font-size: 1rem; margin-top: 0.5em; cursor: pointer; }
+    table { border-collapse: collapse; margin-top: 1em; width: 100%; max-width: 900px; }
+    th, td { border: 1px solid #999; padding: 0.5em; text-align: left; vertical-align: top; }
+    .muted { color: #666; }
+  </style>
+</head>
+<body>
+  <h2>Quiz – Innovations managériales et IA</h2>
+  <p>Cochez la ou les bonne(s) réponse(s) pour chaque question, puis cliquez sur « Valider ».</p>
+
+  <form id="quizForm"></form>
+  <button id="submitBtn" type="button">Valider</button>
+  <div id="results" class="muted"></div>
+
+  <script>
+  (function() {
+    const questions = [
+      { id: "q1", text: "Quelles sont les trois démarches d’intelligence collective en management hospitalier ?", type: "single",
+        options: [
+          { id: "a", text: "Directive – Participative – Collaborative" },
+          { id: "b", text: "Interventionnelle – Collaborative – Coopérative" },
+          { id: "c", text: "Stratégique – Tactique – Opérationnelle" }
+        ],
+        correct_answers: ["b"]
+      },
+      { id: "q2", text: "Quelle est la première étape de la méthode en 6 axes pour stimuler l’innovation à l’hôpital ?", type: "single",
+        options: [
+          { id: "a", text: "Pérennisation" },
+          { id: "b", text: "Diffusion" },
+          { id: "c", text: "Diagnostic partagé" }
+        ],
+        correct_answers: ["c"]
+      },
+      { id: "q3", text: "Quel style de leadership est centré sur la transmission des connaissances et l’accompagnement des équipes ?", type: "single",
+        options: [
+          { id: "a", text: "Leadership clinique" },
+          { id: "b", text: "Leadership pédagogique" },
+          { id: "c", text: "Leadership éthique" }
+        ],
+        correct_answers: ["b"]
+      },
+      { id: "q4", text: "Parmi les 10 paradigmes de l’innovation managériale, lequel vise à réduire les couches bureaucratiques ?", type: "single",
+        options: [
+          { id: "a", text: "Simplicité" },
+          { id: "b", text: "Responsabilité sociale" },
+          { id: "c", text: "Expérimentation" }
+        ],
+        correct_answers: ["a"]
+      },
+      { id: "q5", text: "Citez une méthode d’idéation créative utilisée en management hospitalier :", type: "multiple",
+        options: [
+          { id: "a", text: "Hackathon" },
+          { id: "b", text: "Design thinking" },
+          { id: "c", text: "Management visuel" }
+        ],
+        correct_answers: ["a","b","c"]
+      },
+      { id: "q6", text: "Quels sont les 6 commandements de l’innovation managériale ?", type: "multiple",
+        options: [
+          { id: "a", text: "Écouter" },
+          { id: "b", text: "Co-construire" },
+          { id: "c", text: "Favoriser l’apprentissage" }
+        ],
+        correct_answers: ["a","b","c"]
+      },
+      { id: "q7", text: "Quel est l’apport principal des outils de planification intelligente ?", type: "single",
+        options: [
+          { id: "a", text: "Anticiper les absences et optimiser les plannings" },
+          { id: "b", text: "Évaluer la satisfaction patient" },
+          { id: "c", text: "Former les équipes" }
+        ],
+        correct_answers: ["a"]
+      },
+      { id: "q8", text: "Dans la matrice IA, quel domaine est concerné par les chatbots internes ?", type: "single",
+        options: [
+          { id: "a", text: "Relation patient" },
+          { id: "b", text: "Ressources humaines" },
+          { id: "c", text: "Formation continue" }
+        ],
+        correct_answers: ["b"]
+      },
+      { id: "q9", text: "Quel risque est associé aux tableaux de bord prédictifs pour les flux patients ?", type: "single",
+        options: [
+          { id: "a", text: "Perte de confidentialité" },
+          { id: "b", text: "Surcharge d’indicateurs et perte de vision qualitative" },
+          { id: "c", text: "Manque d’efficacité technique" }
+        ],
+        correct_answers: ["b"]
+      },
+      { id: "q10", text: "Donnez une des 4 finalités de l’innovation managériale :", type: "multiple",
+        options: [
+          { id: "a", text: "Performance" },
+          { id: "b", text: "Qualité" },
+          { id: "c", text: "Participation" }
+        ],
+        correct_answers: ["a","b","c"]
+      },
+      { id: "q11", text: "Quelle est la spécificité de l’intrapreneuriat en santé ?", type: "multiple",
+        options: [
+          { id: "a", text: "Permettre aux professionnels de développer leurs projets au sein de l’organisation" },
+          { id: "b", text: "Donner la possibilité aux employés de concrétiser leurs idées à l’hôpital" },
+          { id: "c", text: "Encourager le personnel à innover en interne dans leur établissement" }
+        ],
+        correct_answers: ["a","b","c"]
+      },
+      { id: "q12", text: "Citez un exemple de dispositif favorisant l’intrapreneuriat hospitalier :", type: "multiple",
+        options: [
+          { id: "a", text: "Appel à projets internes" },
+          { id: "b", text: "Incubateur d’idées" },
+          { id: "c", text: "Boîte à idées" }
+        ],
+        correct_answers: ["a","b","c"]
+      }
+    ];
+
+    const form = document.getElementById('quizForm');
+    const resultsDiv = document.getElementById('results');
+
+    questions.forEach((q, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'question';
+      const title = document.createElement('p');
+      title.innerHTML = '<strong>' + (idx + 1) + '. ' + q.text + '</strong>' + (q.type === 'single' ? ' <span class="muted">(une seule réponse)</span>' : ' <span class="muted">(plusieurs réponses)</span>');
+      wrap.appendChild(title);
+
+      q.options.forEach(opt => {
+        const id = q.id + '_' + opt.id;
+        const label = document.createElement('label');
+        label.setAttribute('for', id);
+        const input = document.createElement('input');
+        input.type = 'checkbox';
+        input.id = id;
+        input.name = q.id;
+        input.value = opt.id;
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(' ' + opt.text));
+        wrap.appendChild(label);
+      });
+
+      form.appendChild(wrap);
+    });
+
+    document.getElementById('submitBtn').addEventListener('click', function() {
+      const details = [];
+      let score = 0;
+
+      questions.forEach(q => {
+        const selectedInputs = Array.from(form.querySelectorAll('input[name=\"' + q.id + '\"]:checked'));
+        const selectedIds = selectedInputs.map(i => i.value);
+
+        let isCorrect = false;
+        if (q.type === 'single') {
+          isCorrect = selectedIds.length === 1 && selectedIds[0] === q.correct_answers[0];
+        } else {
+          const selectedSet = new Set(selectedIds);
+          const correctSet = new Set(q.correct_answers);
+          isCorrect = selectedSet.size === correctSet.size && [...selectedSet].every(x => correctSet.has(x));
+        }
+
+        if (isCorrect) score++;
+        details.push({ question_id: q.id, selected_answers: selectedIds, is_correct: isCorrect });
+      });
+
+      let html = '<p><strong>Score : ' + score + ' / ' + questions.length + '</strong></p>';
+      html += '<table><thead><tr><th>Question</th><th>Réponses sélectionnées</th><th>Correct ?</th></tr></thead><tbody>';
+      details.forEach(d => {
+        const qObj = questions.find(x => x.id === d.question_id);
+        const selectedTexts = d.selected_answers.map(id => {
+          const opt = qObj.options.find(o => o.id === id);
+          return opt ? opt.text : id;
+        });
+        html += '<tr><td>' + d.question_id + '</td><td>' + (selectedTexts.length ? selectedTexts.join(', ') : 'Aucune') + '</td><td>' + (d.is_correct ? 'Oui' : 'Non') + '</td></tr>';
+      });
+      html += '</tbody></table>';
+
+      resultsDiv.innerHTML = html;
+      resultsDiv.classList.remove('muted');
+    });
+  })();
+  </script>
+</body>
+</html>
